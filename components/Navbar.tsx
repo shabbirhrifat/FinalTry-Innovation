@@ -1,140 +1,102 @@
 "use client";
-import { useEffect, useState } from "react";
-import Container from "./Container";
-import { Button } from "@/components/ui/button";
-import { useTheme } from "next-themes";
-import { CircleAlert, House, Moon, Package, Sun } from "lucide-react";
+
+import { useRef, useState, type KeyboardEvent } from "react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { usePathname } from "next/navigation";
+import { useTheme } from "next-themes";
 import Image from "next/image";
 import Link from "next/link";
+import { contactPath, projectsPath, teamPath } from "@/lib/site";
+import { servicesPath } from "@/lib/services";
+import { cn } from "@/lib/utils";
+import Container from "./Container";
+import { Button, buttonVariants } from "./ui/button";
 
-const Navbar = () => {
-  const { theme, setTheme } = useTheme();
-  const pathName = usePathname();
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About Us" },
+  { href: servicesPath, label: "Services" },
+  { href: projectsPath, label: "Our Projects" },
+  { href: teamPath, label: "Our Team" },
+];
+
+export default function Navbar({ sticky = false }: { sticky?: boolean }) {
+  const pathname = usePathname();
+  const { resolvedTheme, setTheme } = useTheme();
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const focusRing = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  const toggleNavbar = () => {
-    setOpen(!open);
-  };
-  const toggleTheme = () => {
-    setTheme(theme === "light" ? "dark" : "light");
+  const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.key === "Escape" && open) {
+      setOpen(false);
+      menuButton.current?.focus();
+    }
   };
 
   return (
-    <nav className="bg-white border-b text-black w-full relative dark:bg-gray-900 dark:text-white ">
+    <nav aria-label="Primary" onKeyDown={onKeyDown} className={cn("z-40 w-full border-b bg-white text-black dark:bg-gray-900 dark:text-white", sticky ? "sticky top-0" : "relative")}>
       <Container>
-        <div className="h-20 items-center px-5  lg:px-0 flex justify-between">
-          <Link href={"/"} className=" flex items-center lg:text-2xl font-medium tracking-wider">
-            <Image
-              className="text-xl font-semibold"
-              src={"/companyLogo.svg"}
-              width={160}
-              height={160}
-              alt="Finaltry Innovations Logo"
-            />
+        <div className="flex h-20 items-center justify-between gap-3 px-5 xl:px-0">
+          <Link href="/" onClick={() => setOpen(false)} className={focusRing}>
+            <Image src="/assets/brand/companyLogo.svg" width={160} height={160} alt="FinalTry Innovations home" />
           </Link>
-
-          <ul className="lg:flex hidden gap-6">
-            <a
-              className={
-                pathName === "/" ? "text-primary font-bold  rounded-full" : ""
-              }
-            >
-              Home
-            </a>
-            <a href="#aboutUs" className="hover:text-primary  cursor-pointer transition-all duration-300">
-              About Us
-            </a>
-            <a
-              href="#ourProjects"
-              className="hover:text-primary  cursor-pointer transition-all duration-300"
-            >
-              Our Projects
-            </a>
+          <ul className="hidden items-center gap-3 lg:flex xl:gap-6">
+            {links.map(({ href, label }) => (
+              <li key={href}>
+                <Link
+                  href={href}
+                  aria-current={pathname === href ? "page" : undefined}
+                  className={cn("whitespace-nowrap transition-colors hover:text-teal-800 dark:hover:text-primary", focusRing, pathname === href && "font-bold text-teal-800 dark:text-primary")}
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
           </ul>
-          <div className="flex md:gap-6 gap-2">
-            <Button variant="outline" size="icon" onClick={toggleTheme}>
-              {mounted && theme === "light" ? (
-                <Sun className="h-[1.2rem] w-[1.2rem] rotate-90 scale-100 transition-all" />
-              ) : (
-                <Moon className="h-[1.2rem] w-[1.2rem] text-white scale-100 transition-all" />
-              )}
+          <div className="flex shrink-0 items-center gap-2 md:gap-4">
+            <Button variant="outline" size="icon" onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>
+              <Sun className="h-5 w-5 dark:hidden" aria-hidden="true" />
+              <Moon className="hidden h-5 w-5 dark:block" aria-hidden="true" />
               <span className="sr-only">Toggle theme</span>
             </Button>
-            <a href="#contact" className="lg:block hidden dark:text-white">
-              <Button >Contact Us</Button>
-            </a>
-          </div>
-          <div className="lg:hidden block ">
-            {!open && (
-              <svg
-                onClick={toggleNavbar}
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth="1.5"
-                stroke="currentColor"
-                className="h-7 w-7 cursor-pointer"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M3.75 9h16.5m-16.5 6.75h16.5"
-                />
-              </svg>
-            )}
-          </div>
-        </div>
-        <div
-          className={`lg:hidden  z-50 top-0 right-0 bg-white border-l h-[100vh] fixed overflow-hidden transition-all duration-300 dark:bg-gray-900`}
-          style={{ maxWidth: open ? "15rem" : "0", width: "100%" }}
-        >
-          <div className="flex justify-between w-full p-4 pt-6">
-          <Link href={"/"} className=" flex items-center lg:text-2xl font-medium tracking-wider">
-            <Image
-              className="text-xl font-semibold"
-              src={"/companyLogo.svg"}
-              width={120}
-              height={120}
-              alt="Finaltry Innovations Logo"
-            />
-          </Link>
-            <svg
-              onClick={toggleNavbar}
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth="1.5"
-              stroke="currentColor"
-              className="h-7 w-7 cursor-pointer"
+            <Link
+              href={contactPath}
+              aria-current={pathname === contactPath ? "page" : undefined}
+              className={cn(buttonVariants(), "hidden lg:inline-flex", focusRing, pathname === contactPath && "underline underline-offset-4")}
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M6 18L18 6M6 6l12 12"
-              />
-            </svg>
+              Contact Us
+            </Link>
+            <Button
+              ref={menuButton}
+              type="button"
+              size="icon"
+              variant="outline"
+              className="lg:hidden"
+              aria-expanded={open}
+              aria-controls="mobile-site-menu"
+              aria-label={open ? "Close navigation" : "Open navigation"}
+              onClick={() => setOpen(!open)}
+            >
+              {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+            </Button>
           </div>
-          <ul className="w-full p-4">
-            <a className="flex gap-2  p-2">
-              <House /> Home
-            </a>
-            <a href="#contact" className="flex gap-2  p-2">
-              <CircleAlert /> Contact Us
-            </a>
-            <a href="#ourProjects" className="flex gap-2  p-2">
-              <Package /> Our Projects
-            </a>
-          </ul>
         </div>
+        <ul id="mobile-site-menu" hidden={!open} className="absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto border-b bg-white px-5 py-3 shadow-md dark:bg-gray-900 lg:hidden">
+          {[...links, { href: contactPath, label: "Contact Us" }].map(({ href, label }) => (
+            <li key={href}>
+              <Link
+                href={href}
+                onClick={() => setOpen(false)}
+                aria-current={pathname === href ? "page" : undefined}
+                className={cn("block rounded-md px-3 py-2.5 hover:bg-primary/10", focusRing, pathname === href && "font-bold text-teal-800 dark:text-primary")}
+              >
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </Container>
     </nav>
   );
-};
-
-export default Navbar;
+}

@@ -1,33 +1,83 @@
-"use client";
-import SectionHeading from "./SectionHeading";
-import Container from "./Container";
+import { Mail, MapPin, Phone } from "lucide-react";
+import { company } from "@/lib/site";
+import CompanySocialIcon, { companySocialPlatforms } from "./CompanySocialIcon";
+import SectionHeader from "./SectionHeader";
+import TeamEntrance from "./TeamEntrance";
 import ContactForm from "./form/ContactForm";
+import styles from "./ContactUs.module.css";
 
-const ContactUs = () => {
+const contactMethods = [
+  { label: "Email Us", icon: Mail, value: company.email, href: `mailto:${company.email}` },
+  { label: "Call Us", icon: Phone, value: company.phoneDisplay, href: `tel:${company.phone}` },
+  { label: "Our Location", icon: MapPin, value: `${company.locality}, ${company.country}` },
+];
+
+function ContactInformation() {
   return (
-    <section
-      id="contact"
-      className="bg-[url('/assets/background/contact_bg.png')] bg-no-repeat bg-cover dark:bg-opacity-50 w-full flex pb-20"
-    >
-      <Container>
-        <SectionHeading
-          foreGroundText="CONTACT US"
-          backgroundText="GET IN TOUCH"
-        />
-        <div className="max-w-3xl dark:shadow-[0_0_10px_#070a13] dark:bg-[#030A1C] dark:p-10 p-10 lg:p-0 rounded-md">
-          <h1 className="font-semibold md:text-4xl text-3xl  text-center xl:text-start  text-black dark:text-gray-300">
-            Have Any Questions?
-          </h1>
-          <p className="my-6 text-center lg:text-start text-black dark:text-gray-300">
-            Enthusiastically disintermediate one-to-one leadership via business
-            e-commerce. Dramatically reintermediate compelling process
-            improvements rather than empowered relationships.
-          </p>
-          <ContactForm></ContactForm>
-        </div>
-      </Container>
+    <section className={`${styles.panel} ${styles.information}`} aria-labelledby="contact-information-heading" data-team-reveal>
+      <p className={styles.eyebrow}>GET IN TOUCH</p>
+      <h2 id="contact-information-heading">Let&apos;s Talk About Your Project.</h2>
+      <p className={styles.description}>
+        Whether you have a new product idea, need a business website, or want to improve existing software, we would love to hear from you.
+      </p>
+      <address className={styles.address}>
+        <ul role="list">
+          {contactMethods.map(({ label, icon: Icon, value, href }) => (
+            <li className={styles.contactMethod} key={label}>
+              <span className={styles.methodIcon} aria-hidden="true"><Icon size={19} /></span>
+              <div>
+                <p className={styles.methodLabel}>{label}</p>
+                {href ? <a href={href} className={styles.methodLink}>{value}</a> : <p>{value}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </address>
+      <div className={styles.connect}>
+        <h3>Connect With Us</h3>
+        <ul role="list" aria-label="Company social profiles">
+          {companySocialPlatforms.map((label) => {
+            const href = company.socials[label];
+            return href.startsWith("https://") && (
+              <li key={label}>
+                <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`${company.name} on ${label} (opens in a new tab)`}>
+                  <CompanySocialIcon platform={label} size={16} />
+                  {label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </section>
   );
-};
+}
 
-export default ContactUs;
+export default function ContactUs() {
+  return (
+    <div className={styles.contact} id="contact">
+      <TeamEntrance>
+        <div className={styles.header} data-team-reveal>
+          <SectionHeader
+            headingLevel="h1"
+            id="contact-heading"
+            eyebrow="LET'S CONNECT"
+            title="Contact FinalTry Innovations"
+            highlight="FinalTry Innovations"
+            description="Have a project in mind? Share your ideas, goals, and requirements with our team. Let's build the right digital solution for your business."
+          />
+        </div>
+        <div className={styles.panels}>
+          <section className={`${styles.panel} ${styles.inquiry}`} aria-labelledby="contact-inquiry-heading" data-team-reveal>
+            <h2 id="contact-inquiry-heading">Tell Us About Your Project</h2>
+            <p className={styles.description}>
+              Share your project requirements, goals, and ideas so we can understand what you need.
+            </p>
+            <ContactForm />
+          </section>
+          <ContactInformation />
+        </div>
+      </TeamEntrance>
+    </div>
+  );
+}

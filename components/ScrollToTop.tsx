@@ -3,40 +3,47 @@ import { ArrowUp } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { company } from "@/lib/site";
 
 const ScrollToTop = () => {
-  const [scrollY, setScrollY] = useState(0);
   const [progress, setProgress] = useState(0);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reducedMotion ? "instant" : "smooth" });
   };
 
   useEffect(() => {
     const handleScroll = () => {
       const y = window.scrollY;
-      setScrollY(y);
       const totalHeight =
         document.documentElement.scrollHeight -
         document.documentElement.clientHeight;
-      setProgress(y / totalHeight);
+      setProgress(totalHeight > 0 ? y / totalHeight : 0);
     };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+    handleScroll();
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
   }, []);
+
+  const showBackToTop = progress > 0.15;
 
   return (
     <div className="fixed z-[100] bottom-8 right-8 flex flex-col items-center gap-4">
       {/* Floating WhatsApp Button with Glowing Border */}
       <Link
-        href="https://wa.me/8801632029032"
+        href={company.whatsapp}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Contact on WhatsApp"
         className="relative group flex items-center justify-center w-[62px] h-[62px] border-[3px] border-emerald-400/80 rounded-full bg-[#25D366] text-white shadow-lg transition-transform duration-300 hover:scale-110"
       >
-        <span className="absolute -inset-1 rounded-full bg-[#25D366] opacity-75 blur-sm animate-pulse group-hover:opacity-100 transition duration-1000"></span>
+        <span aria-hidden="true" className="absolute -inset-1 rounded-full bg-[#25D366] opacity-75 blur-sm motion-safe:animate-pulse group-hover:opacity-100 transition duration-1000"></span>
         <svg
           className="relative w-6 h-6 fill-current"
           xmlns="http://www.w3.org/2000/svg"
@@ -49,10 +56,14 @@ const ScrollToTop = () => {
       {/* Scroll to Top Button */}
       <motion.button
         className="w-[62px] h-[62px] flex items-center justify-center border-[3px] shadow-lg rounded-full text-main text-3xl bg-white dark:bg-gray-800"
+        type="button"
+        aria-label="Back to top"
+        aria-hidden={!showBackToTop}
+        disabled={!showBackToTop}
         onClick={scrollToTop}
         initial={{ scale: 0 }}
         animate={{
-          scale: progress > 0.15 ? 1 : 0,
+          scale: showBackToTop ? 1 : 0,
           borderColor: `hsla(171.1, 47%, 48%, ${progress})`,
         }}
         transition={{ duration: 0.3 }}

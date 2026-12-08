@@ -70,16 +70,6 @@ const config = {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
-      keyframes: {
-        "accordion-down": {
-          from: { height: "0" },
-          to: { height: "var(--radix-accordion-content-height)" },
-        },
-        "accordion-up": {
-          from: { height: "var(--radix-accordion-content-height)" },
-          to: { height: "0" },
-        },
-      },
       transitionDuration: {
         "5000": "5000ms",
         "6000": "6000ms",
@@ -87,8 +77,6 @@ const config = {
         "8000": "8000ms",
       },
       animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
         scaleUp: "scaleUp 5s ease infinite",
         moveRight: "moveRight 5s ease infinite",
         moveLeft: "moveLeft 5s ease infinite",

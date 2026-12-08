@@ -1,38 +1,38 @@
 import {
-  DollarSign,
+  BookOpen,
+  Search,
   ShieldCheck,
   ShoppingBag,
-  ShoppingCart,
   SquareArrowOutUpRight,
   Truck,
+  Users,
 } from "lucide-react";
-import Container from "./Container";
-import ProjectCard from "./ProjectCard";
+import { portfolio } from "@/lib/portfolio";
+import WebProjectShowcase from "./WebProjectShowcase";
 
 const WebProjects = () => {
-  const echoEstateFeatures = [
+  const islamicMarriageUsa = portfolio.islamicMarriageUsa;
+  const islamicMarriageFeatures = [
     {
-      title: "Buy Property",
-      description: "User Can Buy Property Added By The Agent",
-      icon: <ShoppingCart />,
+      title: "Browse Biodata Profiles",
+      description: "Explore matrimonial profiles to find potential matches.",
+      icon: <Users />,
     },
     {
-      title: "Sell Property",
-      description:
-        "Agent Can Sell Their Property If Admin Verify The Property Request",
-      icon: <DollarSign />,
+      title: "Filter Your Search",
+      description: "Narrow results by biodata type, marital status, or biodata number.",
+      icon: <Search />,
     },
     {
-      title: "Manage Property Review And Rating",
-      description:
-        "Admin Can Manage Everything From Property To User,Review And Rating",
-      icon: <ShieldCheck />,
+      title: "Getting Started Guide",
+      description: "Watch the platform's tutorial for an introduction to using the site.",
+      icon: <BookOpen />,
     },
     {
-      title: "Checkout Live Preview",
-      description: "Test And Explore Our Project ",
+      title: "Explore Live Website",
+      description: "Visit Islamic Marriage USA and explore its matrimonial features.",
       icon: <SquareArrowOutUpRight />,
-      link: "https://echo-state.web.app/",
+      link: islamicMarriageUsa.website,
     },
   ];
 
@@ -53,7 +53,7 @@ const WebProjects = () => {
       icon: <ShieldCheck />,
     },
     {
-      title: "Checkout Live Preview",
+      title: "Explore Live Website",
       description: "Test and explore live Bangladeshi fashion storefront",
       icon: <SquareArrowOutUpRight />,
       link: "https://zinniabd.com",
@@ -61,43 +61,26 @@ const WebProjects = () => {
   ];
 
   return (
-    <Container className="lg:pb-20 space-y-20">
-      {/* Echo Estate */}
-      <div className="flex flex-col-reverse lg:flex-row justify-center items-center justify-items-center">
-        <div>
-          <h1 className="text-3xl text-center lg:text-start tracking-wide font-semibold dark:text-primary">
-            Echo Estate (Real Estate Website)
-          </h1>
-          <p className="mb-4 text-center lg:text-start">
-            A Real Estate Website For Selling And Buying Property
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 relative z-10 py-10 max-w-7xl mx-auto">
-            {echoEstateFeatures.map((feature, index) => (
-              <ProjectCard key={feature.title} {...feature} index={index} />
-            ))}
-          </div>
-        </div>
-        <div className="border-primary/50 hover:cursor-pointer border project-image bg-[url('/assets/project/echo-estate.png')]" />
-      </div>
-
-      {/* Zinnia Bangladesh */}
-      <div className="flex flex-col-reverse lg:flex-row justify-center items-center justify-items-center">
-        <div>
-          <h1 className="text-3xl text-center lg:text-start tracking-wide font-semibold dark:text-primary">
-            Zinnia (Traditional Bangladeshi Fashion & Clothing)
-          </h1>
-          <p className="mb-4 text-center lg:text-start">
-            An E-Commerce Storefront for Sarees, Kameez, Menswear & Accessories
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 relative z-10 py-10 max-w-7xl mx-auto">
-            {zinniaFeatures.map((feature, index) => (
-              <ProjectCard key={feature.title} {...feature} index={index} />
-            ))}
-          </div>
-        </div>
-        <div className="border-primary/50 hover:cursor-pointer border project-image bg-[url('/assets/project/zinniabd.png')]" />
-      </div>
-    </Container>
+    <>
+      <WebProjectShowcase
+        id={islamicMarriageUsa.id}
+        title={islamicMarriageUsa.name}
+        description={islamicMarriageUsa.summary}
+        features={islamicMarriageFeatures}
+        deferBackground
+        imageClassName="bg-[url('/assets/project/islamic-marriage-usa/website-preview.png')]"
+        imageAlt={islamicMarriageUsa.preview.alt}
+      />
+      <WebProjectShowcase
+        id="zinnia-bd"
+        title="Zinnia BD (Lifestyle E-commerce Website)"
+        description="An E-Commerce Storefront for Sarees, Kameez, Menswear & Accessories"
+        features={zinniaFeatures}
+        deferBackground
+        imageClassName="bg-[url('/assets/project/zinnia-bd/website-preview.png')]"
+        imageAlt="Zinnia BD online fashion store showcasing clothing collections"
+      />
+    </>
   );
 };
 

@@ -1,0 +1,122 @@
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  overflow-x: clip;
+  padding-inline: var(--reveal-distance);
+  --reveal-distance: 0.75rem;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: clamp(0.69rem, 0.64rem + 0.24vw, 0.875rem);
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before,
+.eyebrow::after {
+  width: clamp(0.6rem, 2.3vw, 1.5rem);
+  height: 1px;
+  flex: none;
+  background: currentColor;
+  opacity: 0.55;
+  content: "";
+}
+
+.title {
+  max-width: 28ch;
+  font-size: clamp(1.625rem, 1.1rem + 2.2vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.accent {
+  width: 2.75rem;
+  height: 2px;
+  border-radius: 999px;
+  background: hsl(var(--primary));
+}
+
+.description {
+  max-width: 62ch;
+  font-size: clamp(0.875rem, 0.82rem + 0.28vw, 1.0625rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+@media (min-width: 768px) {
+  .header { --reveal-distance: 1.5rem; }
+}
+
+@media (min-width: 1024px) {
+  .header { --reveal-distance: 2.5rem; }
+}
+
+.header[data-reveal-direction="left"] { --slide-x: calc(-1 * var(--reveal-distance)); }
+.header[data-reveal-direction="right"] { --slide-x: var(--reveal-distance); }
+.header[data-variant="cta"],
+.header[data-variant="split"] { padding-inline: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .header[data-section-revealed] .eyebrow {
+    animation: slide-in 500ms ease-out backwards;
+    --start-x: calc(-1 * var(--slide-x, 0px));
+  }
+
+  .header[data-section-revealed] .title {
+    animation: slide-in 700ms ease-out 100ms backwards;
+    --start-x: var(--slide-x, 0px);
+  }
+
+  .header[data-section-revealed] .accent {
+    animation: expand 500ms ease-out 400ms backwards;
+    transform-origin: center;
+  }
+
+  .header[data-section-revealed] .description {
+    animation: fade-up 600ms ease-out 250ms backwards;
+  }
+
+  .header[data-section-revealed][data-reveal-direction="up"] .eyebrow {
+    animation-name: fade-up;
+  }
+
+  .header[data-section-revealed][data-reveal-direction="up"] .title {
+    animation-name: lift;
+  }
+
+  .header[data-variant="split"][data-section-revealed] .eyebrow,
+  .header[data-variant="split"][data-section-revealed] .title,
+  .header[data-variant="split"][data-section-revealed] .description {
+    animation: none;
+  }
+
+  .header[data-variant="split"][data-section-revealed] .accent {
+    animation-delay: 200ms;
+  }
+}
+
+@keyframes slide-in {
+  from { opacity: 0.65; transform: translateX(var(--start-x)); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes expand {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0.65; transform: translateY(0.4rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes lift {
+  from { opacity: 0.65; transform: translateY(0.4rem) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}

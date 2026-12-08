@@ -1,56 +1,29 @@
-
-import Container from "./Container";
-import SectionHeading from "./SectionHeading";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { buttonVariants } from "./ui/button";
+import SectionHeader from "./SectionHeader";
 import { HoverEffect } from "./ui/card-hover-effect";
 
-const OurService = () => {
-  const services = [
-    {
-      image: "/assets/icons/software.png",
-      title: "Software Development",
-      description:
-        "We provide custom software solutions tailored to meet the unique needs of your business, ensuring efficiency and innovation.",
-    },
-    {
-      image: "/assets/icons/web.png",
-      title: "Web Development",
-      description:
-        "Our team specializes in creating responsive and user-friendly websites that enhance your online presence and engage your audience.",
-    },
-    {
-      image: "/assets/icons/app.png",
-      title: "Mobile Application",
-      description:
-        "We design and develop mobile applications for iOS and Android, offering seamless experiences that cater to your specific business requirements.",
-    },
-    {
-      image: "/assets/icons/logo-design.png",
-      title: "Logo & Brand Design",
-      description:
-        "Our creative team helps you establish a strong brand identity with unique logo designs and comprehensive branding strategies.",
-    },
-    {
-      image: "/assets/icons/content.png",
-      title: "Content Writing",
-      description:
-        "We offer professional content writing services that communicate your brand's message effectively, engaging your target audience.",
-    },
-    {
-      image: "/assets/icons/seo.png",
-      title: "SEO",
-      description:
-        "Our SEO experts optimize your website to improve visibility and ranking on search engines, driving more organic traffic to your site.",
-    },
-  ];
+import { serviceHref, services, servicesPath } from "@/lib/services";
 
+const OurService = () => {
   return (
-    <Container>
-      <SectionHeading
-        foreGroundText="OUR SERVICES"
-        backgroundText="SERVICES WE PROVIDE"
-      ></SectionHeading>
-      <HoverEffect items={services} />
-    </Container>
+    <section id="services" aria-labelledby="services-heading" className="max-w-6xl 2xl:max-w-7xl mx-auto">
+      <SectionHeader
+        id="services-heading"
+        eyebrow="WHAT WE DO"
+        title="Our Software Development Services"
+        highlight="Software Development"
+        description="Custom technology solutions to build, manage, and grow your business."
+        className="mb-8"
+      />
+      <HoverEffect items={services.map(({ slug, icon, title, description }) => ({ href: serviceHref(slug), icon, title, description }))} />
+      <div className="mt-8 flex justify-center px-4">
+        <Link href={servicesPath} className={buttonVariants({ variant: "outline", className: "min-h-11 border-primary/60 font-semibold text-teal-800 dark:text-primary" })}>
+          Explore All Services <ArrowRight className="ml-2 size-4" aria-hidden="true" />
+        </Link>
+      </div>
+    </section>
   );
 };
 

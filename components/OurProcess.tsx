@@ -1,77 +1,25 @@
-"use client";
 import Container from "./Container";
-import SectionHeading from "./SectionHeading";
-import { motion, Variants } from "framer-motion";
+import SectionHeader from "./SectionHeader";
+import DevelopmentWorkflow from "./process/DevelopmentWorkflow";
 
-const sdlcSteps = [
-  {
-    title: "Planning",
-    description: "Defining the project scope and objectives.",
-    icon: "📋",
-  },
-  {
-    title: "Analysis",
-    description: "Gathering requirements and analyzing project needs.",
-    icon: "🔍",
-  },
-  {
-    title: "Design",
-    description: "Creating architecture and design for the solution.",
-    icon: "🖊️",
-  },
-  {
-    title: "Implementation",
-    description: "Coding and developing the software solution.",
-    icon: "💻",
-  },
-  {
-    title: "Testing",
-    description: "Testing the software to ensure quality.",
-    icon: "🧪",
-  },
-  {
-    title: "Deployment",
-    description: "Releasing the software to production.",
-    icon: "🚀",
-  },
-];
-
-const OurProcess = () => {
-  const charVariants: Variants = {
-    hidden: { opacity: 0, scale: 1.3 },
-    reveal: { opacity: 1, scale: 1 },
-  };
+export default function OurProcess() {
   return (
-    <section className="pt-12 pb-32 bg-gray-100 dark:bg-[#020817] overflow-hidden">
-      <Container className=" mx-auto px-4">
-        <SectionHeading
-          backgroundText="How We Operate"
-          foreGroundText="Work Process"
+    <section
+      id="workProcess"
+      aria-labelledby="process-heading"
+      className="overflow-x-clip bg-gray-100 dark:bg-[#020817]"
+    >
+      <Container className="mx-auto px-4">
+        <SectionHeader
+          id="process-heading"
+          eyebrow="HOW WE WORK"
+          title="Our Development Process"
+          highlight="Development Process"
+          description="From the first idea to the final launch, our structured software development process helps us build reliable, scalable, and user-focused digital solutions."
+          className="mb-8"
         />
-        <motion.div
-          initial="hidden"
-          whileInView="reveal"
-          transition={{ staggerChildren: 0.2 }}
-          className="py-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16 overflow-hidden"
-        >
-        {sdlcSteps.map((step, index) => (
-            <motion.div
-              variants={charVariants}
-              transition={{ duration: 0.8}}
-              key={index}
-              className="flex flex-col items-center p-6 bg-white dark:bg-[#1F2937] rounded-lg shadow-md"
-            >
-              <div className="text-4xl mb-4">{step.icon}</div>
-              <h3 className="text-xl font-semibold mb-2">{step.title}</h3>
-              <p className="text-gray-600 dark:text-gray-400 text-center">
-                {step.description}
-              </p>
-            </motion.div>
-          ))}
-        </motion.div>
+        <DevelopmentWorkflow />
       </Container>
     </section>
   );
-};
-
-export default OurProcess;
+}

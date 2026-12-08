@@ -1,0 +1,206 @@
+.hero {
+  --portfolio-ink: hsl(173 80% 24%);
+  --portfolio-gold: hsl(42 88% 36%);
+  overflow-x: clip;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  border-bottom: 1px solid hsl(var(--border));
+  background: linear-gradient(130deg, hsl(var(--secondary) / 0.33), transparent 75%);
+}
+
+:global(.dark) .hero {
+  --portfolio-ink: hsl(var(--primary));
+  --portfolio-gold: hsl(43 88% 62%);
+}
+
+.hero + :global(#ourProjects) { scroll-margin-top: 6rem; }
+
+.layout {
+  display: grid;
+  align-items: center;
+  gap: clamp(1rem, 3.4vw, 2.5rem);
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: clamp(1.75rem, 4vw, 3.5rem) 1rem;
+}
+
+.copy { min-width: 0; }
+
+.eyebrow {
+  color: var(--portfolio-ink);
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+}
+
+.copy h1 {
+  margin-top: 0.55rem;
+  font-size: clamp(1.9rem, 1.4rem + 1.5vw, 2.25rem);
+  font-weight: 750;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.copy h1 span { color: var(--portfolio-ink); }
+
+.accent {
+  width: 2.75rem;
+  height: 2px;
+  margin-top: 0.75rem;
+  border-radius: 999px;
+  background: hsl(var(--primary));
+  transform-origin: left;
+}
+
+.statement {
+  margin-top: 0.8rem;
+  font-size: clamp(1.05rem, 0.9rem + 0.55vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.description {
+  max-width: 61ch;
+  margin-top: 0.45rem;
+  color: hsl(var(--foreground) / 0.78);
+  font-size: clamp(0.92rem, 0.87rem + 0.21vw, 1rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.artwork {
+  width: min(100%, 32rem);
+  min-width: 0;
+  justify-self: center;
+  background: radial-gradient(ellipse at center, hsl(var(--primary) / 0.12), transparent 67%);
+}
+
+.diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 520 / 342;
+  color: var(--portfolio-ink);
+}
+
+.guide,
+.line,
+.connectors path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+
+.guide {
+  opacity: 0.3;
+  stroke-dasharray: 3 7;
+}
+
+.line { opacity: 0.62; }
+
+.connectors path {
+  opacity: 0.65;
+  stroke-dasharray: 1;
+}
+
+.connectors circle,
+.accentFill { fill: currentColor; }
+
+.connectors circle { opacity: 0.75; }
+
+.surface,
+.screen,
+.control,
+.tint {
+  stroke: currentColor;
+}
+
+.surface {
+  fill: color-mix(in srgb, hsl(var(--card)) 88%, hsl(var(--primary)));
+  stroke-width: 1.6;
+}
+
+.screen { fill: hsl(var(--card)); }
+
+.control {
+  fill: color-mix(in srgb, hsl(var(--card)) 93%, hsl(var(--primary)));
+  stroke-opacity: 0.35;
+}
+
+.tint {
+  fill: color-mix(in srgb, hsl(var(--card)) 82%, hsl(var(--primary)));
+  stroke-opacity: 0.5;
+}
+
+.gold { fill: var(--portfolio-gold); }
+
+@media (max-width: 420px) {
+  .actions > a { width: 100%; }
+}
+
+@media (min-width: 1024px) {
+  .layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .copy h1 { font-size: clamp(2.65rem, 1.4rem + 2.2vw, 3.55rem); }
+}
+
+@media (min-width: 1536px) {
+  .layout { max-width: 80rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .copy { --move-x: 0px; --move-y: 8px; }
+  .eyebrow { animation: arrive 500ms ease-out backwards; }
+  .copy h1 { animation: arrive 600ms 65ms ease-out backwards; }
+  .accent { animation: expand 470ms 155ms ease-out backwards; }
+  .statement { animation: arrive 500ms 190ms ease-out backwards; }
+  .description { animation: arrive 500ms 265ms ease-out backwards; }
+  .actions > a { animation: arrive 500ms 340ms ease-out backwards; }
+  .actions > a + a { animation-delay: 420ms; }
+
+  .artwork {
+    --move-x: 0px;
+    --move-y: 8px;
+    animation: arrive 690ms 310ms ease-out backwards;
+  }
+
+  .diagram [data-portfolio-stage] {
+    animation: assemble 420ms var(--stage-delay) ease-out backwards;
+  }
+
+  .laptop { --stage-delay: 600ms; }
+  .navigation { --stage-delay: 735ms; }
+  .website { --stage-delay: 835ms; }
+  .tiles { --stage-delay: 935ms; }
+  .phone { --stage-delay: 1060ms; }
+  .software { --stage-delay: 1210ms; }
+  .commerce { --stage-delay: 1300ms; }
+  .connectors path { animation: connect 480ms 1150ms ease-out backwards; }
+
+  @media (min-width: 1024px) {
+    .copy { --move-x: -30px; --move-y: 0px; }
+    .eyebrow { --move-x: 0px; --move-y: 8px; }
+    .artwork { --move-x: 30px; --move-y: 0px; }
+  }
+}
+
+@keyframes arrive {
+  from { opacity: 0.7; transform: translate(var(--move-x), var(--move-y)); }
+}
+
+@keyframes expand {
+  from { transform: scaleX(0.1); }
+}
+
+@keyframes assemble {
+  from { opacity: 0; transform: translateY(4px); }
+}
+
+@keyframes connect {
+  from { stroke-dashoffset: 1; }
+}

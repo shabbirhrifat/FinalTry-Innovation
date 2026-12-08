@@ -5,10 +5,12 @@ import { motion, Variants } from "framer-motion";
 
 const RevealText = ({
   inputString,
+  as = "h2",
   className,
   duration = 0.5,
 }: {
   inputString: string;
+  as?: "h1" | "h2" | "h3";
   className?: string;
   duration?: number;
 }) => {
@@ -18,8 +20,10 @@ const RevealText = ({
     reveal: { opacity: 1 },
   };
 
+  const Heading = motion[as];
+
   return (
-    <motion.h1
+    <Heading
       className={cn(
         "text-3xl font-semibold text-center dark:text-primary",
         className
@@ -37,7 +41,7 @@ const RevealText = ({
           {character}
         </motion.span>
       ))}
-    </motion.h1>
+    </Heading>
   );
 };
 

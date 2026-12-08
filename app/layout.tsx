@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { homeDescription, homeTitle, isPreviewDeployment, siteUrl } from "@/lib/site";
 import { Roboto, Barlow } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "../components/theme-provider";
@@ -15,8 +16,10 @@ const barlow = Barlow({
 });
 
 export const metadata: Metadata = {
-  title: "FinalTry Innovations",
-  description: "An innovative software development company",
+  metadataBase: new URL(siteUrl),
+  robots: { index: !isPreviewDeployment, follow: !isPreviewDeployment },
+  title: homeTitle,
+  description: homeDescription,
 };
 
 export default function RootLayout({
@@ -25,7 +28,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={roboto.variable}>
+    <html lang="en" className={roboto.variable} suppressHydrationWarning>
       <body className={barlow.className}>
         <ThemeProvider
           attribute="class"

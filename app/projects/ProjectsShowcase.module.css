@@ -1,0 +1,43 @@
+@media (scripting: enabled) {
+  .listing [data-deferred-project-background] {
+    background-image: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .listing [data-project-preview] :global(.project-image) {
+    transition: none;
+  }
+}
+
+@media (width < 1024px) {
+  .listing [data-project-showcase-grid] {
+    row-gap: clamp(3rem, 7vw, 3.5rem);
+  }
+
+  .listing [data-project-showcase-grid] > article > header {
+    padding-bottom: 1.375rem;
+  }
+
+  .listing [data-project-preview] {
+    order: 0;
+    margin-bottom: 1.5rem;
+  }
+
+  .listing [data-project-features] {
+    margin-top: 0;
+  }
+
+  .listing [data-project-features] > :is(a, div) {
+    min-width: 0;
+    padding-block: 1.375rem;
+  }
+
+  .listing [data-project-features] > :is(a, div) > :is(div[aria-hidden="true"], h3, p) {
+    padding-inline: 1.125rem;
+  }
+
+  .listing [data-project-features] > :is(a, div) > div[aria-hidden="true"] {
+    margin-bottom: 0.75rem;
+  }
+}

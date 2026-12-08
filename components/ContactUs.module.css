@@ -1,0 +1,237 @@
+.contact {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: clamp(1.75rem, 4vw, 3.25rem) 1rem 0;
+  --contact-accent: hsl(173 80% 24%);
+  --contact-gold: hsl(42 88% 36%);
+}
+
+:global(.dark) .contact {
+  --contact-accent: hsl(var(--primary));
+  --contact-gold: hsl(43 88% 62%);
+}
+
+.header {
+  margin-bottom: clamp(1.35rem, 3vw, 2.25rem);
+}
+
+.header header { padding-inline: 0; }
+
+.header h1 {
+  font-size: clamp(1.95rem, 1.55rem + 1.65vw, 3rem);
+}
+
+.panels {
+  display: grid;
+  gap: 1rem;
+  reading-flow: grid-rows;
+}
+
+.panel {
+  min-width: 0;
+  padding: 1.125rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 1.125rem;
+  background: hsl(var(--card));
+}
+
+.panel h2 {
+  font-size: clamp(1.35rem, 1.08rem + 0.95vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.description {
+  margin-top: 0.55rem;
+  color: hsl(var(--foreground) / 0.78);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.information {
+  border-color: hsl(var(--primary) / 0.24);
+  background: linear-gradient(150deg, hsl(var(--primary) / 0.105), hsl(var(--primary) / 0.025)), hsl(var(--card));
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+  color: var(--contact-accent);
+  font-size: 0.73rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+}
+
+.eyebrow::before {
+  width: 1rem;
+  height: 2px;
+  background: var(--contact-gold);
+  content: "";
+}
+
+.address {
+  margin-top: 1.25rem;
+  font-style: normal;
+}
+
+.contactMethod {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.7rem;
+  padding-block: 0.7rem;
+  border-top: 1px solid hsl(var(--border));
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+.methodIcon {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border: 1px solid hsl(var(--primary) / 0.27);
+  border-radius: 0.6rem;
+  background: hsl(var(--primary) / 0.1);
+  color: var(--contact-accent);
+}
+
+.methodLabel {
+  color: hsl(var(--foreground) / 0.75);
+  font-size: 0.8rem;
+}
+
+.methodLink {
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}
+
+.methodLink:hover {
+  color: var(--contact-accent);
+  text-decoration: underline;
+}
+
+.connect {
+  padding-top: 0.9rem;
+  border-top: 1px solid hsl(var(--border));
+}
+
+.connect h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.connect ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+}
+
+.connect a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.375rem 0.55rem;
+  border: 1px solid hsl(var(--primary) / 0.3);
+  border-radius: 0.55rem;
+  color: var(--contact-accent);
+  font-size: 0.81rem;
+  font-weight: 650;
+}
+
+.connect a:hover {
+  border-color: var(--contact-accent);
+  background: hsl(var(--primary) / 0.1);
+}
+
+.contact a:focus-visible {
+  outline: 2px solid var(--contact-accent);
+  outline-offset: 2px;
+}
+
+@media (min-width: 900px) {
+  .panels {
+    grid-template-columns: minmax(0, 0.39fr) minmax(0, 0.61fr);
+    gap: 1.5rem;
+  }
+
+  .panel { padding: clamp(1.75rem, 2.5vw, 2rem); }
+  .information { grid-area: 1 / 1; }
+  .inquiry { grid-area: 1 / 2; }
+}
+
+@media (min-width: 1536px) {
+  .contact { max-width: 80rem; }
+}
+
+@media (max-width: 899px) {
+  /* Keep the cards centered while reserving room beside their content for the floating actions. */
+  .panel { padding-inline: 2rem; }
+}
+
+@media (min-width: 900px) and (max-width: 1343px) {
+  .contact { padding-inline-end: 3.5rem; }
+}
+
+@media (max-width: 1343px) {
+
+  :global(body):has(.contact) > :global(div):has(> :global(a[aria-label="Contact on WhatsApp"])) {
+    right: max(0.25rem, env(safe-area-inset-right));
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    gap: 0.5rem;
+  }
+
+  :global(body):has(.contact) > :global(div):has(> :global(a[aria-label="Contact on WhatsApp"])) > :is(:global(a), :global(button)) {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .header[data-team-entered] header > p:first-child { animation: rise 500ms ease-out backwards; }
+  .header[data-team-entered] h1 { animation: rise 580ms 65ms ease-out backwards; }
+
+  .header[data-team-entered] header > span[aria-hidden] {
+    animation: expand 480ms 160ms ease-out backwards;
+    transform-origin: center;
+  }
+
+  .header[data-team-entered] header > p:last-child { animation: rise 500ms 230ms ease-out backwards; }
+
+  .panel[data-team-entered] {
+    animation: panel-rise 620ms ease-out backwards;
+    --entry-x: 0px;
+    --entry-y: 8px;
+  }
+
+  .information[data-team-entered] .methodIcon {
+    animation: rise 500ms var(--icon-delay, 100ms) ease-out backwards;
+  }
+
+  .contactMethod:nth-child(2) { --icon-delay: 170ms; }
+  .contactMethod:nth-child(3) { --icon-delay: 240ms; }
+
+  @media (min-width: 900px) {
+    .information[data-team-entered] { --entry-x: -24px; --entry-y: 0px; }
+    .inquiry[data-team-entered] { --entry-x: 24px; --entry-y: 0px; }
+    .panels { overflow-x: clip; overflow-clip-margin: 0.75rem; }
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0.75; transform: translateY(6px); }
+}
+
+@keyframes panel-rise {
+  from { opacity: 0.78; transform: translate(var(--entry-x), var(--entry-y)); }
+}
+
+@keyframes expand {
+  from { transform: scaleX(0.1); }
+}

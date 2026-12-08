@@ -1,0 +1,354 @@
+.timeline {
+  --ink: color-mix(in srgb, hsl(var(--primary)) 60%, hsl(var(--foreground)));
+  --line: color-mix(in srgb, hsl(var(--border)) 76%, hsl(var(--muted-foreground)));
+  --soft-text: color-mix(in srgb, hsl(var(--muted-foreground)) 82%, hsl(var(--foreground)));
+  --surface: color-mix(in srgb, hsl(var(--card)) 72%, hsl(var(--muted)));
+  --tint: color-mix(in srgb, hsl(var(--card)), hsl(var(--primary)) 17%);
+  --node-size: 2rem;
+  --axis: calc(var(--node-size) / 2);
+  --mobile-gap: clamp(.55rem, 2.5vw, 1rem);
+  position: relative;
+  isolation: isolate;
+}
+
+:global(.dark) .timeline {
+  --ink: hsl(var(--primary));
+}
+
+.track {
+  position: absolute;
+  z-index: -1;
+  inset-block: var(--axis) calc(var(--node-size) / 2);
+  inset-inline-start: calc(var(--axis) - 1px);
+  inline-size: 2px;
+  background: var(--line);
+  pointer-events: none;
+}
+
+.track > span {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  background: hsl(var(--primary));
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.stages {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 3rem);
+}
+
+.stage,
+.finish {
+  display: grid;
+  grid-template-columns: var(--node-size) minmax(0, 1fr);
+  column-gap: var(--mobile-gap);
+}
+
+.stage {
+  position: relative;
+  row-gap: clamp(.8rem, 2vw, 1.2rem);
+  scroll-margin-block-start: 6rem;
+}
+
+.node {
+  position: relative;
+  grid-area: 1 / 1 / 2 / 2;
+  align-self: start;
+  display: grid;
+  inline-size: var(--node-size);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: hsl(var(--card));
+  color: var(--soft-text);
+  font-size: .6875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition: color 300ms ease-out, border-color 300ms ease-out, background-color 300ms ease-out, box-shadow 300ms ease-out;
+}
+
+.nodeCheck {
+  display: none;
+}
+
+.node svg {
+  width: .95rem;
+  height: .95rem;
+  stroke-width: 2.25;
+}
+
+[data-state="active"] > .node {
+  border-color: hsl(var(--primary));
+  color: var(--ink);
+  box-shadow: 0 0 0 .25rem hsl(var(--primary) / .13);
+}
+
+[data-state="completed"] > .node {
+  border-color: hsl(var(--primary) / .7);
+  background: var(--tint);
+  color: var(--ink);
+}
+
+[data-state="completed"] > .node .nodeNumber {
+  display: none;
+}
+
+[data-state="completed"] > .node .nodeCheck {
+  display: block;
+}
+
+.copy,
+.illustration,
+.finish > p {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.stepLabel {
+  color: var(--ink);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .13em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.title {
+  margin-block: .35rem .55rem;
+  font-size: clamp(1.25rem, 1rem + 1.1vw, 2rem);
+  font-weight: 700;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.description {
+  max-width: 47ch;
+  color: var(--soft-text);
+  font-size: clamp(.875rem, .84rem + .16vw, 1rem);
+  line-height: 1.6;
+}
+
+.activities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .4rem;
+  margin-block-start: .75rem;
+}
+
+.activities li {
+  border: 1px solid var(--line);
+  border-radius: .375rem;
+  padding: .16rem .46rem;
+  color: var(--soft-text);
+  font-size: clamp(.68rem, .64rem + .15vw, .8rem);
+  font-weight: 550;
+  line-height: 1.4;
+}
+
+.illustration {
+  grid-row: 2;
+  inline-size: min(100%, 30rem);
+  align-self: center;
+  overflow: hidden;
+  border: 1px solid hsl(var(--primary) / .22);
+  border-radius: .95rem;
+  background: var(--surface);
+  box-shadow: 0 7px 20px hsl(var(--primary) / .06);
+}
+
+.illustration svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 20 / 11;
+}
+
+.finish {
+  align-items: center;
+  margin-block-start: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.finish .node {
+  align-self: center;
+}
+
+.finish > p {
+  color: var(--soft-text);
+  transition: color 300ms ease-out;
+}
+
+.finish[data-state="completed"] > p {
+  color: var(--ink);
+}
+
+.glowStop { stop-color: hsl(var(--primary) / .17); }
+.sheet { fill: hsl(var(--card)); stroke: var(--line); }
+.tile { fill: var(--surface); stroke: var(--line); }
+.tinted { fill: var(--tint); stroke: hsl(var(--primary) / .55); }
+.tintDisc { fill: var(--tint); }
+.accent { fill: hsl(var(--primary)); }
+.rule { fill: none; stroke: var(--line); }
+
+.secondary,
+.tealLine,
+.tick,
+.codeLine,
+.signal {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.secondary { stroke: var(--soft-text); stroke-opacity: .58; stroke-width: 2; }
+.tealLine, .codeLine, .signal { stroke: hsl(var(--primary)); stroke-width: 2.25; }
+.codeLine:nth-of-type(even) { stroke: var(--soft-text); stroke-opacity: .75; }
+.tick { stroke: var(--ink); stroke-width: 1.8; }
+.lens { fill: var(--tint); fill-opacity: .72; stroke: hsl(var(--primary)); stroke-width: 2.25; }
+.chartBar { fill: hsl(var(--primary) / .68); }
+.chartBar:nth-of-type(even) { fill: hsl(var(--primary)); }
+.pass {
+  fill: var(--ink);
+  font: 700 8px var(--font-roboto), sans-serif;
+  letter-spacing: .06em;
+  text-anchor: middle;
+}
+
+@media (min-width: 1024px) {
+  .timeline {
+    --node-size: 3rem;
+    --axis: 50%;
+    --spine-space: clamp(4.5rem, 9vw, 7rem);
+  }
+
+  .stage,
+  .finish {
+    grid-template-columns: minmax(0, 1fr) var(--spine-space) minmax(0, 1fr);
+    align-items: center;
+    gap: 0;
+  }
+
+  .track {
+    inset-block-start: calc(var(--node-size) / 2);
+  }
+
+  .stage::before {
+    position: absolute;
+    z-index: -1;
+    inset-block-start: 50%;
+    inset-inline-start: calc(50% - var(--spine-space) / 2);
+    inline-size: var(--spine-space);
+    block-size: 1px;
+    background: var(--line);
+    content: "";
+  }
+
+  .node {
+    grid-area: 1 / 2 / 2 / 3;
+    align-self: center;
+    justify-self: center;
+    font-size: .8rem;
+  }
+
+  .node svg { width: 1.15rem; height: 1.15rem; }
+
+  .copy,
+  .illustration {
+    grid-row: 1;
+    --entry-x: -2.25rem;
+    --entry-y: 0px;
+  }
+
+  .copy,
+  .stage:nth-child(even) .illustration { grid-column: 1; }
+
+  .illustration,
+  .stage:nth-child(even) .copy {
+    grid-column: 3;
+    --entry-x: 2.25rem;
+  }
+
+  .stage:nth-child(even) .illustration {
+    justify-self: end;
+    --entry-x: -2.25rem;
+  }
+
+  .finish > p { grid-column: 3; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-enter] > .copy,
+  [data-enter] > .illustration {
+    animation: enter 650ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+
+  [data-enter] > .node { animation: node-enter 300ms ease-out; }
+
+  [data-enter] .activities {
+    --entry-x: 0px;
+    --entry-y: .35rem;
+    animation: enter 420ms 130ms ease-out both;
+  }
+
+  [data-state="completed"] > .node svg { animation: node-enter 300ms ease-out; }
+
+  [data-enter] .appear,
+  [data-enter] .codeLine { animation: lift 380ms var(--delay, 0ms) ease-out both; }
+
+  [data-enter] .tick,
+  [data-enter] .signal { animation: draw 330ms var(--delay, 0ms) ease-out both; }
+
+  [data-enter] .bars,
+  [data-enter] .chartBar {
+    transform-box: fill-box;
+    animation: grow 540ms var(--delay, 0ms) cubic-bezier(.22, 1, .36, 1) both;
+  }
+
+  [data-enter] .bars { transform-origin: left; --initial-x: .05; }
+  [data-enter] .chartBar { transform-origin: bottom; --initial-y: .05; }
+  [data-enter] .inspect { animation: inspect 680ms var(--delay) ease-out both; }
+  [data-enter] .launch { animation: launch 700ms var(--delay) cubic-bezier(.22, 1, .36, 1) both; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .node,
+  .finish > p { transition: none; }
+}
+
+@keyframes enter {
+  from { opacity: .72; transform: translate(var(--entry-x, 0px), var(--entry-y, .55rem)); }
+  to { opacity: 1; transform: translate(0); }
+}
+
+@keyframes lift {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes node-enter {
+  from { opacity: .72; scale: .82; }
+  to { opacity: 1; scale: 1; }
+}
+
+@keyframes draw {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+
+@keyframes grow {
+  from { transform: scale(var(--initial-x, 1), var(--initial-y, 1)); }
+  to { transform: scale(1); }
+}
+
+@keyframes inspect {
+  from { opacity: 0; transform: translate(-24px, 9px); }
+  65% { opacity: 1; transform: translate(4px, -2px); }
+  to { opacity: 1; transform: translate(0); }
+}
+
+@keyframes launch {
+  from { opacity: .35; transform: translate(-11px, 16px); }
+  to { opacity: 1; transform: translate(0); }
+}

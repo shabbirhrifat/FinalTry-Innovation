@@ -1,0 +1,259 @@
+.section {
+  --bento-ink: color-mix(in srgb, hsl(var(--primary)) 59%, hsl(var(--foreground)));
+  --bento-text: color-mix(in srgb, hsl(var(--muted-foreground)) 81%, hsl(var(--foreground)));
+  --bento-edge: color-mix(in srgb, hsl(var(--border)) 86%, hsl(var(--muted-foreground)));
+  --bento-surface: hsl(var(--card));
+  --icon-tint: hsl(var(--primary) / .11);
+  --gap: clamp(.7rem, 1.45vw, 1.125rem);
+  --offset: .65rem;
+}
+
+:global(.dark) .section {
+  --bento-ink: hsl(var(--primary));
+  --bento-surface: color-mix(in srgb, hsl(var(--card)) 45%, hsl(var(--secondary)));
+  --icon-tint: hsl(var(--primary) / .13);
+}
+
+.bento,
+.benefits {
+  display: grid;
+  gap: var(--gap);
+}
+
+.featured,
+.benefit {
+  min-width: 0;
+  border: 1px solid var(--bento-edge);
+  box-shadow: 0 4px 18px hsl(var(--foreground) / .035);
+}
+
+.featured {
+  display: flex;
+  flex-direction: column;
+  border-color: color-mix(in srgb, var(--bento-edge), hsl(var(--primary)) 24%);
+  border-radius: 1.25rem;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  background: radial-gradient(ellipse at 66% 58%, hsl(var(--primary) / .10), transparent 69%), var(--bento-surface);
+  --enter-x: calc(-1 * var(--offset));
+}
+
+.eyebrow {
+  color: var(--bento-ink);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.featuredTitle {
+  margin-block: .65rem .7rem;
+  font-size: clamp(1.625rem, 1.3rem + .95vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.featuredTitle span {
+  color: var(--bento-ink);
+}
+
+.description {
+  color: var(--bento-text);
+  font-size: clamp(.875rem, .83rem + .17vw, 1rem);
+  line-height: 1.55;
+}
+
+.artwork {
+  width: min(100%, 21rem);
+  align-self: center;
+  margin-block: auto;
+  padding-block: clamp(.75rem, 1.55vw, 1.25rem);
+}
+
+.highlight {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  border-top: 1px solid var(--bento-edge);
+  padding-top: .9rem;
+  color: var(--bento-ink);
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.highlight::before {
+  flex: 0 0 .45rem;
+  width: .45rem;
+  height: .45rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  content: "";
+}
+
+.benefit {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .65rem;
+  border-radius: .95rem;
+  padding: clamp(.9rem, 1.75vw, 1.45rem);
+  background: var(--bento-surface);
+  --enter-x: var(--offset);
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  width: 2.75rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: .65rem;
+  background: var(--icon-tint);
+  color: var(--bento-ink);
+}
+
+.benefitCopy {
+  min-width: 0;
+}
+
+.benefitTitle {
+  margin-bottom: .3rem;
+  font-size: clamp(1rem, .87rem + .35vw, 1.22rem);
+  font-weight: 700;
+  line-height: 1.23;
+}
+
+.benefit[data-wide] {
+  grid-column: 1 / -1;
+}
+
+.diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 160 / 111;
+}
+
+.glow { stop-color: hsl(var(--primary) / .16); }
+.cubeBright { stop-color: hsl(var(--primary) / .52); }
+.cubeDim { stop-color: hsl(var(--primary) / .14); }
+.cubeBase { fill: var(--bento-surface); }
+.cubeFace { fill: hsl(var(--primary) / .17); }
+
+.orbit,
+.orbitGuide,
+.connections,
+.cubeOutline,
+.cubeDetail,
+.nodeGlyph {
+  fill: none;
+  stroke: hsl(var(--primary));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.orbit { stroke-opacity: .48; }
+.orbitGuide { stroke-dasharray: 2 6; stroke-opacity: .38; }
+.connections { stroke-width: 1.5; }
+.cubeOutline { stroke-width: 1.5; }
+.cubeDetail { stroke: var(--bento-ink); stroke-width: 1.15; }
+.nodeGlyph { stroke: var(--bento-ink); stroke-width: 1.2; }
+
+.nodeSurface {
+  fill: var(--bento-surface);
+  stroke: color-mix(in srgb, var(--bento-edge), hsl(var(--primary)) 43%);
+}
+
+.nodeLabel {
+  fill: var(--bento-ink);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .07em;
+}
+
+.points { fill: hsl(var(--primary)); }
+
+@media (min-width: 414px) {
+  .benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 640px) {
+  .benefit[data-wide] {
+    flex-direction: row;
+    align-items: center;
+    gap: .95rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .section { --offset: 1.4rem; }
+}
+
+@media (min-width: 1024px) {
+  .section { --offset: 2.25rem; }
+  .bento { grid-template-columns: minmax(0, 38fr) minmax(0, 62fr); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .featured:hover,
+  .benefit:hover {
+    border-color: hsl(var(--primary) / .65);
+    box-shadow: 0 9px 25px hsl(var(--primary) / .11);
+  }
+
+  .benefit:hover .icon { background: hsl(var(--primary) / .19); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .featured,
+  .benefit {
+    transition: translate 250ms ease-out, border-color 250ms ease-out, box-shadow 250ms ease-out;
+  }
+
+  .icon { transition: background-color 250ms ease-out; }
+
+  .section[data-section-revealed] .featured {
+    animation: slide 700ms cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+
+  .section[data-section-revealed] .benefit {
+    animation: slide 600ms var(--card-delay) cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+
+  .section[data-section-revealed] .icon {
+    animation: assemble 400ms calc(var(--card-delay) + 120ms) ease-out backwards;
+  }
+
+  .section[data-section-revealed] .cube,
+  .section[data-section-revealed] .orbits,
+  .section[data-section-revealed] .ecosystemNode,
+  .section[data-section-revealed] .points {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .section[data-section-revealed] .cube { animation: assemble 390ms ease-out backwards; }
+  .section[data-section-revealed] .orbits { animation: assemble 370ms 220ms ease-out backwards; }
+  .section[data-section-revealed] .connections path { animation: draw 850ms 370ms ease-out backwards; }
+  .section[data-section-revealed] .ecosystemNode { animation: assemble 400ms var(--node-delay) ease-out backwards; }
+  .section[data-section-revealed] .points { animation: assemble 300ms 1580ms ease-out backwards; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .featured:hover,
+    .benefit:hover { translate: 0 -4px; }
+  }
+}
+
+@keyframes slide {
+  from { opacity: .65; transform: translateX(var(--enter-x)); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes assemble {
+  from { opacity: 0; transform: scale(.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes draw {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}

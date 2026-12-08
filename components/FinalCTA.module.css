@@ -1,0 +1,57 @@
+.banner {
+  padding: 2.25rem 1rem;
+  background-image: radial-gradient(ellipse at right top, hsl(var(--primary) / 0.12), transparent 70%);
+}
+
+.banner::before,
+.banner::after {
+  position: absolute;
+  z-index: -1;
+  aspect-ratio: 1;
+  width: min(38%, 23rem);
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle,
+    transparent 0 1.3rem,
+    hsl(var(--primary) / 0.16) 1.3rem calc(1.3rem + 1px)
+  );
+  content: "";
+  pointer-events: none;
+}
+
+.banner::before {
+  bottom: 0;
+  left: 0;
+  transform: translate(-54%, 47%);
+}
+
+.banner::after {
+  top: 50%;
+  right: 0;
+  transform: translate(55%, -50%);
+}
+
+.corner {
+  width: clamp(1.5rem, 4vw, 2.75rem);
+  aspect-ratio: 1;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+@media (min-width: 640px) {
+  .banner {
+    padding: 3rem 1.5rem;
+  }
+
+  .content {
+    /* Keep copy clear of the existing fixed controls in the right corner. */
+    max-width: min(42rem, calc(100% - 8rem));
+  }
+}
+
+@media (min-width: 1024px) {
+  .banner {
+    padding-block: 4rem;
+  }
+}
+
+

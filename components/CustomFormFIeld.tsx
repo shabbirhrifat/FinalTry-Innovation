@@ -30,12 +30,9 @@ interface CustomProps {
   placeholder: string;
   iconSrc?: string;
   disabled?: boolean;
-  dateFormat?: string;
-  showTimeSelect?: boolean;
   children?: ReactNode;
   iconAlt?: string;
   className?: string;
-  renderSkeleton?: (filed: any) => ReactNode;
 }
 
 const RenderIField = ({ field, props }: { field: any; props: CustomProps }) => {
@@ -78,7 +75,7 @@ const RenderIField = ({ field, props }: { field: any; props: CustomProps }) => {
             className={cn("input-phone", className)}
             numberInputProps={{
               className:
-                "rounded-md px-4 focus:outline-none w-1/2 bg-transparent dark:bg-transparent text-xl text-gray-500", // my Tailwind classes
+                "rounded-md px-4 focus:outline-none w-1/2 bg-transparent dark:bg-transparent text-xl text-gray-500",
             }}
           />
         </FormControl>
@@ -97,9 +94,14 @@ const RenderIField = ({ field, props }: { field: any; props: CustomProps }) => {
     case FormFieldType.SELECT:
       return (
         <FormControl>
-          <Select onValueChange={field.onChange} defaultValue={field.value}>
+          <Select
+            value={field.value ?? ""}
+            onValueChange={(value) => {
+              if (value) field.onChange(value);
+            }}
+          >
             <FormControl>
-              <SelectTrigger className="shad-select-trigger">
+              <SelectTrigger aria-label={props.label ?? props.placeholder} className="shad-select-trigger">
                 <SelectValue placeholder={props.placeholder} />
               </SelectTrigger>
             </FormControl>
@@ -110,11 +112,10 @@ const RenderIField = ({ field, props }: { field: any; props: CustomProps }) => {
         </FormControl>
       );
   }
-  return <h1>hi</h1>;
 };
 
 const CustomFormField = (props: CustomProps) => {
-  const { control, fieldType, label, name } = props;
+  const { control, label, name } = props;
   return (
     <FormField
       control={control}
