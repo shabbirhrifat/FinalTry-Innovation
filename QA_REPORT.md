@@ -1086,3 +1086,20 @@ Prepared the current working tree for the authorized release to `finaltryinnovat
 | Live inquiry delivery | NOT TESTED | Production email delivery is outside the release verification scope. |
 
 Deployment-specific changes cover `package.json`, `yarn.lock`, `bun.lock`, and this report. The release also includes the pending website updates. Installation, public route checks, and rollback details are recorded after the release attempt.
+
+#### Production cutover and verification
+
+Deployed website commit `84a92684c7c29224f18f42930419edc1384560b6` to `/var/www/FinalTry-Innovation` and restarted the `finaltry-innovations` PM2 process as `finaltry`. The live server reports Next.js 16.5.1. The prior checkout at commit `c085312`, including its local environment and lockfile changes, is retained in the restricted rollback directory `/var/www/.finaltry-rollback-9hRWOy3b/site`.
+
+| Check | Status | Result |
+| --- | --- | --- |
+| Frozen Linux install and production build | PASS | Yarn Classic installed the locked packages. Next.js built all 16 static pages on the server before cutover. Temporary build swap was removed before cutover. |
+| Server checkout and PM2 | PASS | The live checkout matched the pushed release commit. PM2 restarted the application, and the origin served the new homepage. |
+| Public apex HTTPS | PASS | All eight public pages, robots.txt, sitemap.xml, and two share images returned HTTP 200. A JavaScript asset also returned HTTP 200. |
+| Canonical URL, robots, sitemap, and response headers | PASS | Confirmed the apex canonical, robots sitemap directive, new About entry in the sitemap, and the nosniff response header. |
+| Redirects | PASS | Apex HTTP redirected to HTTPS with 301. A legacy project image redirected to its replacement with 307. |
+| WWW DNS | FAIL | The WWW hostname returned NXDOMAIN before and after cutover. DNS configuration requires separate follow-up. |
+| Inquiry endpoint validation | PASS | An empty JSON request to the locally built endpoint was rejected with HTTP 400 before SMTP delivery. |
+| Live inquiry delivery | NOT TESTED | The server environment was carried forward with restricted permissions. No real inquiry was sent. |
+
+The earlier release assessment remains historical. The lint tooling, remaining dependency advisories, and credential rotation review are still open.
